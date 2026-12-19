@@ -192,7 +192,7 @@ function ContactForm() {
     const payload = {
       email: email.trim(),
       firstName: firstName.trim() || undefined,
-      message: "Waitlist — The Way",
+      message: "Waitlist: The Way",
       source: "homepage",
       formName: "the-way-waitlist",
       pageUrl: typeof window !== "undefined" ? window.location.href : undefined,
@@ -283,6 +283,10 @@ function ContactForm() {
       >
         {status === "loading" ? "Sending…" : "Request Early Access"}
       </button>
+      <p style={{ fontFamily: "var(--font-body), Georgia, serif", fontSize: "0.85rem", color: DARK_50, lineHeight: 1.6, marginTop: "4px" }}>
+        We use your name and email only to invite you when The Way opens. Our waitlist service, run by Ascendance, stores them. To have them deleted, write to{" "}
+        <a href="mailto:will@ascendance.one" style={{ color: DARK_50 }}>will@ascendance.one</a>.
+      </p>
       {status === "error" && (
         <p
           style={{
@@ -716,9 +720,9 @@ export function NewLanding() {
                 marginBottom: "14px",
               }}
             >
-              &ldquo;You are my Son, whom I love; with you I am well pleased.&rdquo;
+              &ldquo;You are My beloved Son; in You I am well pleased.&rdquo;
             </p>
-            <MonoLabel color={BLUE}>Matthew 3:17</MonoLabel>
+            <MonoLabel color={BLUE}>Mark 1:11 (BSB)</MonoLabel>
           </div>
 
           <div className="reveal" style={{ marginBottom: "52px", display: "flex", flexDirection: "column", gap: "20px" }}>

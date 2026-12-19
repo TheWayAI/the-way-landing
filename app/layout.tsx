@@ -31,7 +31,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://followtheway.io'),
-  title: "The Way — Frontier Technology for the Body of Christ",
+  title: "The Way: Frontier Technology for the Body of Christ",
   description:
     "Pushing the boundaries of emerging technology to evangelize, disciple, and unite the Body of Christ.",
   robots: {
@@ -48,14 +48,14 @@ export const metadata: Metadata = {
     apple: '/thewaylogo.jpeg',
   },
   openGraph: {
-    title: "The Way — Frontier Technology for the Body of Christ",
+    title: "The Way: Frontier Technology for the Body of Christ",
     description: "Pushing the boundaries of emerging technology to evangelize, disciple, and unite the Body of Christ.",
     images: ['/thewaylogo.jpeg'],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: "The Way — Frontier Technology for the Body of Christ",
+    title: "The Way: Frontier Technology for the Body of Christ",
     description: "Pushing the boundaries of emerging technology to evangelize, disciple, and unite the Body of Christ.",
     images: ['/thewaylogo.jpeg'],
   }
