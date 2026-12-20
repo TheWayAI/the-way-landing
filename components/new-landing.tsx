@@ -284,7 +284,7 @@ function ContactForm() {
         {status === "loading" ? "Sending…" : "Request Early Access"}
       </button>
       <p style={{ fontFamily: "var(--font-body), Georgia, serif", fontSize: "0.85rem", color: DARK_50, lineHeight: 1.6, marginTop: "4px" }}>
-        We use your name and email only to invite you when The Way opens. Our waitlist service, run by Ascendance, stores them. To have them deleted, write to{" "}
+        We use your name and email only to invite you when The Way opens. They are kept in the shared contact list Ascendance runs for its projects. To have them removed, write to{" "}
         <a href="mailto:will@ascendance.one" style={{ color: DARK_50 }}>will@ascendance.one</a>.
       </p>
       {status === "error" && (
