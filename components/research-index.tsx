@@ -154,7 +154,7 @@ export function ResearchIndex() {
             </div>
 
             <div className="reveal">
-              <MonoLabel color={DARK_50}>§ III — Research</MonoLabel>
+              <MonoLabel color={DARK_50}>§ III · Research</MonoLabel>
             </div>
             <div className="reveal" style={{ marginTop: "20px", marginBottom: "32px" }}>
               <SectionRule />

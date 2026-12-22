@@ -456,7 +456,7 @@ export function NewLanding() {
 
         <div style={{ maxWidth: "680px", margin: "0 auto", ...safe.gutter, position: "relative", zIndex: 1 }}>
           <div className="reveal" style={{ textAlign: "center", marginBottom: "64px" }}>
-            <MonoLabel color={WHITE_65}>§ I — The Transformation</MonoLabel>
+            <MonoLabel color={WHITE_65}>§ I · The Transformation</MonoLabel>
             <div style={{ marginTop: "24px", marginBottom: "28px" }}>
               <SectionRule light />
             </div>
@@ -604,7 +604,7 @@ export function NewLanding() {
         </div>
         <div style={{ maxWidth: "620px", margin: "0 auto", ...safe.gutter }}>
           <div className="reveal" style={{ textAlign: "center", marginBottom: "56px" }}>
-            <MonoLabel color={DARK_50}>§ II — The Crisis</MonoLabel>
+            <MonoLabel color={DARK_50}>§ II · The Crisis</MonoLabel>
             <div style={{ marginTop: "24px", marginBottom: "28px" }}>
               <SectionRule />
             </div>
@@ -684,7 +684,7 @@ export function NewLanding() {
 
         <div style={{ maxWidth: "620px", margin: "0 auto", ...safe.gutter, position: "relative", zIndex: 1 }}>
           <div className="reveal" style={{ textAlign: "center", marginBottom: "56px" }}>
-            <MonoLabel color={WHITE_65}>§ III — The Foundation</MonoLabel>
+            <MonoLabel color={WHITE_65}>§ III · The Foundation</MonoLabel>
             <div style={{ marginTop: "24px", marginBottom: "28px" }}>
               <SectionRule light />
             </div>
@@ -816,7 +816,7 @@ export function NewLanding() {
 
       </section>
 
-      {/* ══════ IV — WAYFINDER — LIGHT ══════ */}
+      {/* ══════ IV — THE APP — LIGHT ══════ */}
       <section style={{ backgroundColor: LIGHT, padding: "clamp(56px, 14vw, 96px) 0 clamp(64px, 14vw, 108px)", position: "relative", overflow: "hidden" }}>
         {/* Large compass behind the section — more visible on desktop */}
         <div
@@ -843,7 +843,7 @@ export function NewLanding() {
               <div style={{ width: "32px", height: "1px", backgroundColor: DARK_10 }} />
             </div>
 
-            <MonoLabel color={DARK_50}>§ IV — Wayfinder</MonoLabel>
+            <MonoLabel color={DARK_50}>§ IV · The App</MonoLabel>
             <div style={{ marginTop: "24px", marginBottom: "28px" }}>
               <SectionRule />
             </div>
@@ -858,8 +858,8 @@ export function NewLanding() {
                 marginBottom: "28px",
               }}
             >
-              An AI trained on the <em>tradition,</em><br />
-              built for <em>formation.</em>
+              Scripture <em>word for word,</em><br />
+              and room to <em>think it through.</em>
             </h2>
             <p
               style={{
@@ -871,10 +871,10 @@ export function NewLanding() {
                 margin: "0 auto",
               }}
             >
-              Most AI gives you answers.{" "}
-              <strong style={{ color: DARK, fontWeight: 600 }}>Wayfinder gives you formation.</strong>{" "}
-              It holds the thread of your growth over time, pressing into who you are and who you are becoming in Christ. It does not search the internet.{" "}
-              <em>It searches the tradition.</em>
+              Most AI quotes the Bible from memory, and can get it wrong.{" "}
+              <strong style={{ color: DARK, fontWeight: 600 }}>The Way opens the text itself.</strong>{" "}
+              Every passage it opens comes word for word from a published Bible, not from the AI. Read it, ask about it,{" "}
+              <em>and think through your life with it.</em>
             </p>
           </div>
 
@@ -953,7 +953,7 @@ export function NewLanding() {
 
         <div style={{ maxWidth: "620px", margin: "0 auto", ...safe.gutter, position: "relative", zIndex: 1 }}>
           <div className="reveal" style={{ textAlign: "center", marginBottom: "56px" }}>
-            <MonoLabel color={WHITE_65}>§ V — The Vision</MonoLabel>
+            <MonoLabel color={WHITE_65}>§ V · The Vision</MonoLabel>
             <div style={{ marginTop: "24px", marginBottom: "28px" }}>
               <SectionRule light />
             </div>

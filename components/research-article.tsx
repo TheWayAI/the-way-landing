@@ -285,7 +285,7 @@ export function ResearchArticle({ publication, content }: { publication: Publica
                   <span style={{ fontWeight: 600 }}>{publication.authors.join(" · ")}</span>
                   {publication.authorLine ? (
                     <>
-                      <span style={{ color: DARK_80, fontWeight: 400 }}> — </span>
+                      <span style={{ color: DARK_80, fontWeight: 400 }}> · </span>
                       <span style={{ color: DARK_80, fontWeight: 400 }}>{publication.authorLine}</span>
                     </>
                   ) : null}
@@ -513,7 +513,7 @@ export function ResearchArticle({ publication, content }: { publication: Publica
                       color: DARK_50,
                     }}
                   >
-                    — The Way · {publication.dateLabel}
+                    The Way · {publication.dateLabel}
                   </span>
                 </div>
 

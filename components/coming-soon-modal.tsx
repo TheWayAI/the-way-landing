@@ -162,7 +162,7 @@ export function ComingSoonModal({ open, onClose }: { open: boolean; onClose: () 
               marginBottom: "20px",
             }}
           >
-            § II — Product
+            § II · Product
           </span>
 
           <h2
@@ -189,7 +189,7 @@ export function ComingSoonModal({ open, onClose }: { open: boolean; onClose: () 
               margin: "0 auto 32px",
             }}
           >
-            Wayfinder is in private build. The first cohort of believers will receive access at launch.
+            The Way is a Scripture study app, in private testing. Join the list to hear when it opens to more people.
           </p>
 
           <Link

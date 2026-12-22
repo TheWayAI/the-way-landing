@@ -467,7 +467,7 @@ export function LandingHub() {
               marker="§ II"
               code="PRD · SOON"
               title="Product"
-              tagline="Wayfinder is in private build."
+              tagline="A Scripture study app, in private testing."
               action="See status"
               accent={RED}
               decoration="triangle"

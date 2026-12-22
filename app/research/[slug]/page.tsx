@@ -17,12 +17,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params
   const pub = getPublicationBySlug(slug)
-  if (!pub) return { title: "Research — The Way" }
+  if (!pub) return { title: "Research · The Way" }
   return {
-    title: `${pub.title} — Research, The Way`,
+    title: `${pub.title} · The Way Research`,
     description: pub.dek,
     openGraph: {
-      title: `${pub.title} — The Way Research`,
+      title: `${pub.title} · The Way Research`,
       description: pub.dek,
       type: "article",
       publishedTime: pub.date,

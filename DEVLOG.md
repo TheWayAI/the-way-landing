@@ -12,6 +12,9 @@
   The form fields have names for screen readers.
 - Added basic security headers, and the research pages to the sitemap.
 - Removed the eight components only the old landing page used.
+- Retired the Wayfinder name (Will, 2026-10-27). The site now says "The Way" and
+  describes the app as it is: a Scripture study app in private testing.
+- Took the dashes out of page titles and section labels.
 
 ## 2026-12-19
 
