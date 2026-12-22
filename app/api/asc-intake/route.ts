@@ -1,18 +1,23 @@
 import { NextRequest, NextResponse } from "next/server"
 
 // Waitlist proxy. Accepts only what the homepage form sends, checks it,
-// and forwards it to the intake service. The limit below is per server
-// instance; a durable limit needs the Vercel firewall or a shared store.
+// and forwards it to the intake service. Two limits per network: all attempts,
+// checked before the body is read, and signups that pass the checks. Both are
+// wide enough for a group in one room. They are per server instance; a durable
+// limit needs the Vercel firewall or a shared store.
 
 const MAX_BODY_BYTES = 4096
 const WINDOW_MS = 10 * 60 * 1000
-const MAX_PER_WINDOW = 5
+const MAX_ATTEMPTS = 120
+const MAX_SIGNUPS = 30
 const MAX_KEYS = 5000
 const EMAIL = /^[^\s@<>()",;:]{1,64}@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/
-const recent = new Map<string, number[]>()
+const attempts = new Map<string, number[]>()
+const signups = new Map<string, number[]>()
 
-// Vercel sets x-vercel-forwarded-for and x-real-ip itself; a client cannot
-// supply them. x-forwarded-for is the last resort, for local runs.
+// On Vercel these carry the caller's own address. Tested on the live site on
+// 2026-12-21: sending a different value each time did not get past the limit.
+// x-forwarded-for is the last resort, for local runs.
 function clientKey(request: NextRequest): string {
   const vercel = request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim()
   const real = request.headers.get("x-real-ip")?.trim()
@@ -20,9 +25,9 @@ function clientKey(request: NextRequest): string {
   return vercel || real || forwarded || "unknown"
 }
 
-function limited(key: string, now: number): boolean {
+function limited(recent: Map<string, number[]>, max: number, key: string, now: number): boolean {
   const hits = (recent.get(key) ?? []).filter(t => now - t < WINDOW_MS)
-  if (hits.length >= MAX_PER_WINDOW) {
+  if (hits.length >= max) {
     recent.set(key, hits)
     return true
   }
@@ -50,6 +55,26 @@ function sameOrigin(request: NextRequest): boolean {
   }
 }
 
+// Reads at most MAX_BODY_BYTES, counting as it goes; null means it was longer.
+async function readBody(request: NextRequest): Promise<string | null> {
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY_BYTES) return null
+  const reader = request.body?.getReader()
+  if (!reader) return ""
+  const decoder = new TextDecoder()
+  let size = 0
+  let out = ""
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) return out + decoder.decode()
+    size += value.byteLength
+    if (size > MAX_BODY_BYTES) {
+      await reader.cancel().catch(() => {})
+      return null
+    }
+    out += decoder.decode(value, { stream: true })
+  }
+}
+
 function text(value: unknown, max: number): string | undefined {
   if (typeof value !== "string") return undefined
   const trimmed = value.trim()
@@ -70,12 +95,13 @@ export async function POST(request: NextRequest) {
   if (!(request.headers.get("content-type") ?? "").includes("application/json")) {
     return NextResponse.json({ error: "Please use the form on this site." }, { status: 415 })
   }
-  if (limited(clientKey(request), Date.now())) {
+  const key = clientKey(request)
+  if (limited(attempts, MAX_ATTEMPTS, key, Date.now())) {
     return NextResponse.json({ error: "Too many tries. Please wait a few minutes." }, { status: 429 })
   }
 
-  const raw = await request.text().catch(() => "")
-  if (raw.length > MAX_BODY_BYTES) {
+  const raw = await readBody(request).catch(() => "")
+  if (raw === null) {
     return NextResponse.json({ error: "That was too long." }, { status: 413 })
   }
   let body: Record<string, unknown> = {}
@@ -89,6 +115,9 @@ export async function POST(request: NextRequest) {
   const email = text(body.email, 254)
   if (!email || !EMAIL.test(email)) {
     return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 })
+  }
+  if (limited(signups, MAX_SIGNUPS, key, Date.now())) {
+    return NextResponse.json({ error: "Too many signups from this network. Please wait a few minutes." }, { status: 429 })
   }
 
   const payload = {

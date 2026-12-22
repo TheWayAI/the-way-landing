@@ -1,5 +1,24 @@
 # Development log
 
+## 2026-12-21 (prepared, not yet live)
+
+- Every verse on the site now matches a named translation. 2 Corinthians 5:17 and
+  Matthew 23:25-26 are the Berean Standard Bible text; Romans 12:2 and Romans 7:19
+  were already exact and now carry their labels (BSB, KJV).
+- The waitlist limit counts only valid signups and allows 30 in ten minutes from
+  one network, so a church or class can sign up together. Mistyped addresses no
+  longer count.
+- The note under the form is darker and says plainly what the address is used for.
+  The form fields have names for screen readers.
+- Added basic security headers, and the research pages to the sitemap.
+- Removed the eight components only the old landing page used.
+
+## 2026-12-19
+
+- Released `2b1d624` with Will's approval. Dependency updates, a waitlist route
+  that forwards only the form's own fields, Mark 1:11 matched to the BSB, a note
+  about where waitlist details are kept, and removal of `/oldlanding113`.
+
 ## 2026-08-05
 
 - Compared a fresh Replit export against the local workspace and confirmed it

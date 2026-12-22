@@ -30,7 +30,7 @@ export const articleContent: Record<string, ArticleContent> = {
     slug: "finding-christ-in-the-thinking-machine",
     epigraph: {
       text: "For the good that I would I do not: but the evil which I would not, that I do.",
-      attribution: "Romans 7:19",
+      attribution: "Romans 7:19 (KJV)",
     },
     openingParagraph: <>You already know this feeling.</>,
     introBody: (
@@ -122,8 +122,8 @@ export const articleContent: Record<string, ArticleContent> = {
         heading: "§ II — Under the Mask.",
         body: (
           <>
-            <InlineQuote attribution="Matthew 23:25-26">
-              Woe to you, teachers of the law and Pharisees, you hypocrites! You clean the outside of the cup and dish, but inside they are full of greed and self-indulgence. First clean the inside of the cup and dish, and then the outside also will be clean.
+            <InlineQuote attribution="Matthew 23:25-26 (BSB)">
+              Woe to you, scribes and Pharisees, you hypocrites! You clean the outside of the cup and dish, but inside they are full of greed and self-indulgence. Blind Pharisee! First clean the inside of the cup and dish, so that the outside may become clean as well.
             </InlineQuote>
 
             <p>

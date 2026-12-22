@@ -218,7 +218,7 @@ function ContactForm() {
 
   if (status === "success") {
     return (
-      <div style={{ maxWidth: "360px", margin: "0 auto", textAlign: "center", padding: "28px 0" }}>
+      <div role="status" style={{ maxWidth: "360px", margin: "0 auto", textAlign: "center", padding: "28px 0" }}>
         <MapDot color={RED} size={8} />
         <p
           style={{
@@ -247,6 +247,8 @@ function ContactForm() {
       <input
         type="text"
         placeholder="First name"
+        aria-label="First name"
+        autoComplete="given-name"
         value={firstName}
         onChange={e => setFirstName(e.target.value)}
         style={inputStyle}
@@ -256,6 +258,8 @@ function ContactForm() {
       <input
         type="email"
         placeholder="Email address"
+        aria-label="Email address"
+        autoComplete="email"
         value={email}
         onChange={e => setEmail(e.target.value)}
         required
@@ -283,12 +287,13 @@ function ContactForm() {
       >
         {status === "loading" ? "Sending…" : "Request Early Access"}
       </button>
-      <p style={{ fontFamily: "var(--font-body), Georgia, serif", fontSize: "0.85rem", color: DARK_50, lineHeight: 1.6, marginTop: "4px" }}>
-        We use your name and email only to invite you when The Way opens. They are kept in the shared contact list Ascendance runs for its projects. To have them removed, write to{" "}
-        <a href="mailto:will@ascendance.one" style={{ color: DARK_50 }}>will@ascendance.one</a>.
+      <p style={{ fontFamily: "var(--font-body), Georgia, serif", fontSize: "0.9rem", color: DARK_80, lineHeight: 1.6, marginTop: "4px" }}>
+        We use your name and email to write to you about The Way. They are kept in the shared contact list Ascendance runs for its projects. To have them removed, write to{" "}
+        <a href="mailto:will@ascendance.one" style={{ color: DARK, textDecoration: "underline" }}>will@ascendance.one</a>.
       </p>
       {status === "error" && (
         <p
+          role="alert"
           style={{
             fontFamily: "var(--font-mono), monospace",
             fontSize: "10px",
@@ -403,7 +408,7 @@ export function NewLanding() {
                 margin: "0 auto 12px",
               }}
             >
-              &ldquo;If anyone is in Christ, he is a new creation. The old has passed away; behold, the new has come.&rdquo;
+              &ldquo;Therefore if anyone is in Christ, he is a new creation. The old has passed away. Behold, the new has come!&rdquo;
             </p>
             <cite
               style={{
@@ -415,7 +420,7 @@ export function NewLanding() {
                 fontStyle: "normal",
               }}
             >
-              2 Corinthians 5:17
+              2 Corinthians 5:17 (BSB)
             </cite>
           </blockquote>
 
@@ -658,7 +663,7 @@ export function NewLanding() {
             >
               &ldquo;Do not be conformed to this world, but be transformed by the renewing of your mind.&rdquo;
             </p>
-            <MonoLabel color={BLUE}>Romans 12:2</MonoLabel>
+            <MonoLabel color={BLUE}>Romans 12:2 (BSB)</MonoLabel>
           </div>
         </div>
       </section>
