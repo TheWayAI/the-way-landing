@@ -316,6 +316,39 @@ export function ResearchArticle({ publication, content }: { publication: Publica
         {/* ─── BODY ─── */}
         <article style={{ position: "relative", padding: "clamp(40px, 7vh, 96px) 0" }}>
           <div style={{ maxWidth: "680px", margin: "0 auto", ...safe.gutter }}>
+            {/* Correction */}
+            {content.correction && (
+              <aside
+                aria-label={content.correction.label}
+                style={{
+                  marginBottom: "clamp(40px, 6vh, 60px)",
+                  padding: "22px 24px",
+                  border: `1px solid ${DARK_20}`,
+                  borderLeft: `3px solid ${RED}`,
+                }}
+              >
+                <p
+                  style={{
+                    fontFamily: "var(--font-mono), monospace",
+                    fontSize: "11px",
+                    letterSpacing: "0.2em",
+                    textTransform: "uppercase",
+                    fontWeight: 600,
+                    color: DARK,
+                    marginBottom: "14px",
+                  }}
+                >
+                  {content.correction.label}
+                </p>
+                <div
+                  className="article-correction"
+                  style={{ fontFamily: "var(--font-body), Georgia, serif", fontSize: "1rem", lineHeight: 1.65, color: DARK_80 }}
+                >
+                  {content.correction.body}
+                </div>
+              </aside>
+            )}
+
             {/* Epigraph */}
             {content.epigraph && (
               <aside
@@ -851,6 +884,9 @@ export function ResearchArticle({ publication, content }: { publication: Publica
           margin: 0;
           padding: 0;
           list-style: none;
+        }
+        .article-correction :global(p + p) {
+          margin-top: 12px;
         }
         .article-closing :global(p) {
           font-family: var(--font-serif), Georgia, serif;

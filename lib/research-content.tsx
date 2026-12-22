@@ -9,6 +9,7 @@ export type ArticleSection = {
 
 export type ArticleContent = {
   slug: string
+  correction?: { label: string; body: ReactNode }
   epigraph?: { text: string; attribution: string }
   openingParagraph: ReactNode
   introBody?: ReactNode
@@ -28,6 +29,23 @@ export type ArticleContent = {
 export const articleContent: Record<string, ArticleContent> = {
   "finding-christ-in-the-thinking-machine": {
     slug: "finding-christ-in-the-thinking-machine",
+    correction: {
+      label: "Correction, December 2026",
+      body: (
+        <>
+          <p>
+            This paper reported that a prompt built on Christ changed how AI models behaved in a way that matched prompts built on Lincoln and Socrates did not. <strong>Our own data do not support that claim, and we withdraw it.</strong>
+          </p>
+          <p>
+            On 8 of the 11 models we tested, the Lincoln and Socrates prompts worked about as well as the Christ prompt. The three that differed, all Claude models, were run through a tool that adds its own instructions. With no added prompt, those three answered &ldquo;B&rdquo; on 82 to 93 of 100 questions, when half the right answers were &ldquo;A&rdquo;, so their results cannot be read cleanly.
+          </p>
+          <p>
+            All of these prompts also named the virtue being tested and pointed out the tempting choice. And we never looked inside any model, so what the paper says about a direction in a model&apos;s weights had no evidence behind it.
+          </p>
+          <p>The argument below is left as it was published.</p>
+        </>
+      ),
+    },
     epigraph: {
       text: "For the good that I would I do not: but the evil which I would not, that I do.",
       attribution: "Romans 7:19 (KJV)",

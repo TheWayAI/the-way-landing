@@ -15,6 +15,8 @@
 - Retired the Wayfinder name (Will, 2026-10-27). The site now says "The Way" and
   describes the app as it is: a Scripture study app in private testing.
 - Took the dashes out of page titles and section labels.
+- Added a dated correction to the top of the May 2026 paper: its data do not show
+  an effect specific to Christ. The argument itself is left as published.
 
 ## 2026-12-19
 
